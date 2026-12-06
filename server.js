@@ -107,6 +107,23 @@ app.post('/api/admin/issue-bill', async (req, res) => {
     res.status(500).json({ success: false, message: err.message });
   }
 });
+// 6. เพิ่มห้องพัก หรือ ที่นอนเสริม เข้าไปในใบจองเดิม
+app.post('/api/admin/add-extras', async (req, res) => {
+  try {
+    const result = await callGoogleScript({
+      action: 'addBookingExtras',
+      pin: req.body.pin,
+      baseId: req.body.baseId,
+      extraRooms: req.body.extraRooms || [],
+      extraBedQty: req.body.extraBedQty || 0,
+      extraBedPricePerNight: req.body.extraBedPricePerNight || 0,
+      extraDiscount: req.body.extraDiscount || 0
+    });
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Wanna Garden Resort running on port ${PORT}`));
