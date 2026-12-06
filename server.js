@@ -124,6 +124,25 @@ app.post('/api/admin/add-extras', async (req, res) => {
     res.status(500).json({ success: false, message: err.message });
   }
 });
+// 7. ลบ หรือ แก้ไขรายการย่อยในใบจองเดิม
+app.post('/api/admin/manage-item', async (req, res) => {
+  try {
+    const result = await callGoogleScript({
+      action: 'updateOrRemoveBookingItem',
+      pin: req.body.pin,
+      baseId: req.body.baseId,
+      targetRow: req.body.targetRow,
+      mode: req.body.mode,
+      newLabel: req.body.newLabel,
+      newTotal: req.body.newTotal,
+      newDiscount: req.body.newDiscount,
+      newDiscountNote: req.body.newDiscountNote
+    });
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Wanna Garden Resort running on port ${PORT}`));
