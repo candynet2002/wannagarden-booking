@@ -143,6 +143,18 @@ app.post('/api/admin/manage-item', async (req, res) => {
     res.status(500).json({ success: false, message: err.message });
   }
 });
+// 8. ดึงข้อมูลสำหรับหน้ารายงานแยกสิทธิ์ (Employee / Admin / CEO)
+app.post('/api/admin/report', async (req, res) => {
+  try {
+    const result = await callGoogleScript({
+      action: 'getReportData',
+      pin: req.body.pin
+    });
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Wanna Garden Resort running on port ${PORT}`));
